@@ -1,0 +1,18 @@
+<?php
+
+
+require_once('./commons/env.php');
+require_once('./commons/function.php');
+
+require_once('./controller/HomeController.php');
+
+require_once('./model/product.php');
+
+
+
+$act = $_GET['act'] ?? '/';
+match ($act) {
+    '/' =>(new HomeController())->home() ,
+     default => die ("404 Not Found"),
+}
+?>
